@@ -16,15 +16,17 @@ Python
 
 The VirtualBox image can be found [here](www.com) 
 
-Importing ubuntu image (.ova) file:
-Navigate to virtualbox > File > import Appliances
-Select the provided .ova file path and import with default settings
-This process may take 10-30 min depending on system speed 
-May run into Intels VI issue, to fix this under BIOS setting VI needs to be ‘enabled’ 
-Another issue would be related to shared folder. 
+### Importing ubuntu image (.ova) file:
+1. Navigate to virtualbox > File > import Appliances
+2. Select the provided .ova file path and import with default settings
+3. This process may take 10-30 min depending on system speed 
 
+_You may run into Intels VI issue, to fix this under BIOS setting VI needs to be ‘enabled’ _
 
-password is pass
+The default credentials for the machine are:
+
+user: rheas 
+password: pass
  
 ***
 
