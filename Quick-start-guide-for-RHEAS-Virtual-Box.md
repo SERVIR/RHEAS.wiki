@@ -43,34 +43,28 @@ After navigating to RHEAS directory, type following command to see RHEAS help. I
 
 `./bin/rheas -h`
 
-> Output:
-> usage: rheas [-h] [-d db] [-u] [-v] [-l logfile] config
-  > Runs RHEAS simulation.
-
-> positional arguments:
-> config configuration file
-> optional arguments:
-> -h      'help’          show this help message and exit
-> -d 	 ‘db’       	name of database to connect
-> -u   ‘update’		update database
-> -v   ‘verbose’		increase verbosity
-> -l   ‘logfile’ 	        name of log file
-
 ### Available Resources on VM
 
-Few Kenya related shapefiles are available under ~/RHEAS/data/Ken/  
-Pakistan shapefile is under (not relevant to this project) ~/RHEAS/data/PAK/
-Couple of configuration file examples for data ingestion as well as nowcast mode are stored under ~/RHEAS/confs/old/
-Main nowcast file for first few test runs would be ‘ken_nowcast_5km.conf’ under main directory.
+The image comes loaded with several Kenya related shapefiles are available under `~/RHEAS/data/Ken/` 
 
-NOTE: Please put all your configuration files under confs directory and do not delete any file or directory from the main directory as they may be linked to model executables. 
+Example configuration files for data ingestion as well as nowcast mode are stored under the home directory
+
+As you generate configuration files it is advised to store them in a dedicated confs directory and do not delete any file or directory from the main directory as they may be linked to model executables. 
+
+To create a confs directory type:
+
+`mkdir confs`
+
+from you home directory. 
  
 
-2)	Data Ingestion
+## Data Ingestion
 
 Before running the model, data needs to be ingested into the database 
-2-year worth of data is provided with the current installation to test and begin early model simulations
-Ingesting additional datasets:
+
+2-years worth of data is provided with the current installation for a bounding box over Kenya to test and begin early model simulations
+
+### Ingesting additional datasets:
 We need to populate a data ingestion configuration file. By defining a domain (min/max latitude and longitude) of the study area. Make sure to have some buffer around the actual study area. This is particularly helpful in cases involving some very coarse resolution datasets and avoids any missing inputs. Next, we need to provide the name of datasets along with the start and end date. In case the end date is not provided, the model would ingest all data from the start date till the latest available date. 
 Example of data ingestion file:
 
