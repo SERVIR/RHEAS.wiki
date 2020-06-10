@@ -100,18 +100,16 @@ NOTE: Ingestion may take some time depending on the datasets resolution, connect
 
 RHEAS model can be run in either ‘nowcast’ or ‘forecast’ modes. And each of these modes can have multiple options to select. We use another configuration file to let the model know which mode we want the model to run the simulations on and under which set of options. 
 
-Nowcast configuration
+Nowcast options
+----------------------------------
+The available options for a nowcast simulation include:
 
-[nowcast]
-model: vic, dssat
-startdate: 2013-1-1
-enddate: 2013-3-31
-basin: path/to/study_area/shapefile/filename.shp
-name: name_of_simulation_run
-resolution: 0.25
-
-
-The above section defines the mode by declaring that the configuration file is for ‘nowcast’ mode simulation. Next, the file tells the model to run both ‘VIC’ and ‘DSSAT’ models under this configuration. Model selection is followed by start and end dates (of course, these dates should be within the limits of dates used while ingesting the data!) Next line points the model to the shapefile over which the ‘VIC’ simulation would be made. Some Kenya shapefiles (administrative boundaries) are provided with the VM but additional ones can be created either using QGIS (provided with the virtual machine) or ArcGIS software (outside of this VM). The ‘name’ is the simulation name, it is by this name the results will be saved under the database for this particular run. Resolution define the spatial resolution at which the VIC simulations are made. Currently the model can handle 0.25 (~25 km) and 0.05 (~5 km) resolutions. 
+* ``model``: the model(s) to be used for this simulation. Valid options include ``vic`` and ``dssat``; if both models are requested they need to be separated by a comma (*required*)
+* ``startdate``: the start date of the simulation in the "year-month-day" format (*required*)
+* ``enddate``: the start date of the simulation in the "year-month-day" format (*required*)
+* ``name``: name of the simulation (*required*)
+* ``basin``: path to a shapefile of the model domain. If not provided, the ``name`` option should correspond to a previously performed simulation
+* ``resolution``: spatial resolution of the simulation (*required*) above section defines the mode by declaring that the configuration file is for ‘nowcast’ mode simulation. Next, the file tells the model to run both ‘VIC’ and ‘DSSAT’ models under this configuration. Model selection is followed by start and end dates (of course, these dates should be within the limits of dates used while ingesting the data!) Next line points the model to the shapefile over which the ‘VIC’ simulation would be made. Some Kenya shapefiles (administrative boundaries) are provided with the VM but additional ones can be created either using QGIS (provided with the virtual machine) or ArcGIS software (outside of this VM). The ‘name’ is the simulation name, it is by this name the results will be saved under the database for this particular run. Resolution define the spatial resolution at which the VIC simulations are made. Currently the model can handle 0.25 (~25 km) and 0.05 (~5 km) resolutions. 
 
 
 After defining the main model simulation options, we select the model specific options. For instance, a VIC configuration is shown below where the model is told to use ‘precipitation’ data from CHIRPS; temperature and wind from NCEP; Further, the model is told to save a state file (a file which stores all the model states i.e. variable, parameter etc. values) at the end of the simulations;  Next, the model initialization is set (default is no and uses random initial values). Then the model is told to look for the initial state file. Then we tell the model to save the results to database (this could be a path to directory where raw VIC files would be dumped). Next option is to select which VIC output we want the model to save. Last two options are for data assimilation and used only when making assimilation runs. Here first we tell the model which satellite based observation we want to assimilate (e.g. soil moisture from SMAP, SMOS, AMSR-E etc. or LAI from MODIS) and then we tell the model the frequency of assimilation which could be daily; weekly or monthly (default is daily, but may take too long to make simulations)      
