@@ -41,7 +41,29 @@ To open terminal enter
 
 After navigating to RHEAS directory, type following command to see RHEAS help. In addition to seeing RHEAS options, the command will also let us know if the model is available and properly installed:
 
-`./bin/rheas -h`
+Running RHEAS with the help switch
+
+.. highlight:: bash
+
+::
+
+./rheas -h
+
+.. compound::
+
+   produces the proper usage command ::
+
+    usage: rheas.py [-h] [-d DB] [-u] config
+   
+    Runs RHEAS simulation.
+
+    positional arguments:
+    config      configuration file
+ 
+    optional arguments:
+    -h, --help  show this help message and exit
+    -d DB       name of database to connect
+    -u          update database
 
 ### Available Resources on VM
 
