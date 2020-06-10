@@ -55,15 +55,41 @@ Running RHEAS with the help switch
     config      configuration file
  
     optional arguments:
-    -h, --help  show this help message and exit
-    -d DB       name of database to connect
-    -u          update database
+  		-h 	‘help’     	show this help message and exit
+  		-d 	‘db’       	name of database to connect
+  		-u   ‘update’		update database
+  		-v   ‘verbose’		increase verbosity
+  		-l 	‘logfile’ 	name of log file
 
-### Available Resources on VM
+
+### Test simulation
+
+An example simulation is configured to run as is. The `nowcast.conf` file is populated as follows to run the vic model from Jan 1 to Sept 30 over Kenya. The the [nowcast documentation](https://github.com/nasa/RHEAS/blob/master/doc/nowcast.rst) for more information of populating a nowcast file:
+
+    [nowcast]
+    model: vic
+    startdate: 2019-1-1
+    enddate: 2019-9-30
+    basin: /home/rheas/rheas/data/kenya/KEN_adm0.shp
+    name: Kenya_vic_test
+    resolution: 0.25 
+
+    [vic]
+    precip: chirps
+    temperature: ncep
+    wind: ncep
+    initialize: no
+    save to: db
+    save: tmax, runoff, evap, baseflow, soil_moist, rainf, tmin
+
+
+### Available Resources on the provided VM
 
 The image comes loaded with several Kenya related shapefiles are available under `~/RHEAS/data/Ken/` 
 
 Example configuration files for data ingestion as well as nowcast mode are stored under the home directory
+
+Several months worth of data are provided with the current installation for a bounding box over Kenya to test and begin early model simulations
 
 As you generate configuration files it is advised to store them in a dedicated confs directory and do not delete any file or directory from the main directory as they may be linked to model executables. 
 
@@ -73,123 +99,105 @@ To create a confs directory type:
 
 from you home directory. 
  
-
 ## Data Ingestion
 
-Before running the model, data needs to be ingested into the database 
+Before running any customized configurations of the model, data needs to be ingested into the database 
 
-2-years worth of data is provided with the current installation for a bounding box over Kenya to test and begin early model simulations
+**Ingesting datasets:**
 
-### Ingesting additional datasets:
 We need to populate a data ingestion configuration file. By defining a domain (min/max latitude and longitude) of the study area. Make sure to have some buffer around the actual study area. This is particularly helpful in cases involving some very coarse resolution datasets and avoids any missing inputs. Next, we need to provide the name of datasets along with the start and end date. In case the end date is not provided, the model would ingest all data from the start date till the latest available date. 
 Example of data ingestion file:
 
-[domain]
-minlat: -20.0
-maxlat: 7.0
-minlon: 17.0
-maxlon: 60.0
+    [domain]
+    minlat: -20.0
+    maxlat: 7.0
+    minlon: 17.0
+    maxlon: 60.0
 
-[chirps]
-startdate: 2015-1-1
-enddate: 2017-12-31
+    [chirps]
+    startdate: 2015-1-1
+    enddate: 2017-12-31
 
-[ncep]
-startdate: 2010-1-1
+    [ncep]
+    startdate: 2010-1-1
 
-#[smos]
-#startdate: 2010-1-1
-#enddate: 2017-12-31
+    #[smos]
+    #startdate: 2010-1-1
+    #enddate: 2017-12-31
 
-
-In this example, the model will ingest precipitation data from ‘CHIRPS’ whereas temperature and wind data is obtained from ‘NCEP’. Chirps data is downloaded for 3 years (2015-2017) while NCEP is downloaded from 2010 till the latest date available. The section belonging to soil moisture data from SMOS is commented out. The file can be saved as ‘filename.conf’. List of all the datasets their variables, resolution etc.  information can be found at https://rheas.readthedocs.io/en/latest/database.html
+In this example, the model will ingest precipitation data from ‘CHIRPS’ whereas temperature and wind data is obtained from ‘NCEP’. Chirps data is downloaded for 3 years (2015-2017) while NCEP is downloaded from 2010 till the latest date available. The section belonging to soil moisture data from SMOS is commented out. The file can be saved as ‘ingest.conf’. More detail on the populating the data ingestion file can be found [here](https://rheas.readthedocs.io/en/latest/api.html#initializing-and-updating-the-database. A [comprehensive list](https://rheas.readthedocs.io/en/latest/database.html) of all the datasets, their variables, resolution etc. information is available. 
 
 Once the ingestion configuration file is created, ingestion scripts can be called from the linux command line:
 
-Navigate to rheas folder  and type:
-./bin/rheas -u path/to/ingest/config/file  
+Navigate to rheas (home) folder  and type:
+
+`./bin/rheas -u path/to/your/ingest/config/file ` 
  
 NOTE: Ingestion may take some time depending on the datasets resolution, connection/transfer speed etc. The best way is to let the ingestion scripts run overnight or over weekends. 
 
 
-3)	NOWCAST Configuration and simulation
+## NOWCAST Configuration and simulation
 
-RHEAS model can be run in either ‘nowcast’ or ‘forecast’ modes. And each of these modes can have multiple options to select. We use another configuration file to let the model know which mode we want the model to run the simulations on and under which set of options. 
+We use another configuration file to let the model know which mode we want the model to run the simulations on and under which set of options. RHEAS model can be run in either [nowcast](https://github.com/SERVIR/RHEAS/blob/sco/develop/doc/nowcast.rst) or [forecast](https://github.com/SERVIR/RHEAS/blob/sco/develop/doc/forecast.rst) modes. And each of these modes can have multiple options to select. A full list of [configurations](https://github.com/SERVIR/RHEAS/blob/sco/develop/doc/configuration.rst) are available.  
 
-Nowcast options
-----------------------------------
-The available options for a nowcast simulation include:
+    [nowcast]
+    model: vic, dssat
+    startdate: 2019-1-1
+    enddate: 2019-9-30
+    basin: /home/rheas/rheas/data/kenya/KEN_adm0.shp
+    name: Kenya_dssat_test
+    resolution: 0.25
 
-* ``model``: the model(s) to be used for this simulation. Valid options include ``vic`` and ``dssat``; if both models are requested they need to be separated by a comma (*required*)
-* ``startdate``: the start date of the simulation in the "year-month-day" format (*required*)
-* ``enddate``: the start date of the simulation in the "year-month-day" format (*required*)
-* ``name``: name of the simulation (*required*)
-* ``basin``: path to a shapefile of the model domain. If not provided, the ``name`` option should correspond to a previously performed simulation
-* ``resolution``: spatial resolution of the simulation (*required*) above section defines the mode by declaring that the configuration file is for ‘nowcast’ mode simulation. Next, the file tells the model to run both ‘VIC’ and ‘DSSAT’ models under this configuration. Model selection is followed by start and end dates (of course, these dates should be within the limits of dates used while ingesting the data!) Next line points the model to the shapefile over which the ‘VIC’ simulation would be made. Some Kenya shapefiles (administrative boundaries) are provided with the VM but additional ones can be created either using QGIS (provided with the virtual machine) or ArcGIS software (outside of this VM). The ‘name’ is the simulation name, it is by this name the results will be saved under the database for this particular run. Resolution define the spatial resolution at which the VIC simulations are made. Currently the model can handle 0.25 (~25 km) and 0.05 (~5 km) resolutions. 
+The above section defines the mode by declaring that the configuration file is for ‘nowcast’ mode simulation. Next, the file tells the model to run both ‘VIC’ and ‘DSSAT’ models under this configuration. Model selection is followed by start and end dates (of course, these dates should be within the limits of dates used while ingesting the data!) Next line points the model to the shapefile over which the ‘VIC’ simulation would be made. Some Kenya shapefiles (administrative boundaries) are provided with the VM but additional ones can be created either using QGIS (provided with the virtual machine) or ArcGIS software (outside of this VM). The ‘name’ is the simulation name, it is by this name the results will be saved under the database for this particular run. Resolution defines the spatial resolution at which the VIC simulations are made. Currently the model can handle 0.25 (~25 km) and 0.05 (~5 km) resolutions. 
 
+After defining the main model simulation options, we select the model specific options. For instance, a VIC configuration is shown below where the model is told to use ‘precipitation’ data from CHIRPS; temperature and wind from NCEP.  Next, we tell the model to save the results to database (this could be a path to directory where raw VIC files would be dumped). For DSSAT, only three options are required.
+The first is the shapefile that DSSAT will be run over (if a multi-polygon dataset is provided, DSSAT will be run separately for each feature. Next is the number of ensembles to be simulated for each feature provided. DSSAT will perform a random selection of weather, soil, and cultivar information to construct each ensemble. Lastly, the copr type that DSSAT will simulate is specified. Currently Maize is the only crop available of Kenya, however, Wheat and Rice are currently being integrated. All meteorological variables need are either pass through or derived by VIC.
 
-After defining the main model simulation options, we select the model specific options. For instance, a VIC configuration is shown below where the model is told to use ‘precipitation’ data from CHIRPS; temperature and wind from NCEP; Further, the model is told to save a state file (a file which stores all the model states i.e. variable, parameter etc. values) at the end of the simulations;  Next, the model initialization is set (default is no and uses random initial values). Then the model is told to look for the initial state file. Then we tell the model to save the results to database (this could be a path to directory where raw VIC files would be dumped). Next option is to select which VIC output we want the model to save. Last two options are for data assimilation and used only when making assimilation runs. Here first we tell the model which satellite based observation we want to assimilate (e.g. soil moisture from SMAP, SMOS, AMSR-E etc. or LAI from MODIS) and then we tell the model the frequency of assimilation which could be daily; weekly or monthly (default is daily, but may take too long to make simulations)      
+    [vic]
+    precip: chirps
+    temperature: ncep
+    wind: ncep
+    initialize: no
+    save to: db
+    save: tmax, runoff, evap, baseflow, soil_moist, rainf, tmin
 
-[vic]
-precip: chirps
-temperature: ncep
-wind: ncep
-initialize: yes
-save state: path/to/statefile/
-initial state: state/vic.state_20130101
-save to: db
-save: net_short, soil_moist
-Observations: smap
-Update: weekly
+    [dssat]
+    shapefile: /home/rheas/rheas/data/kenya/KEN_adm1.shp
+    ensemble size: 20
+    crop: maize
 
+     
+Once these simulations are complete, the data can be explored in the Postgres database and visualized in QGIS
 
+***
+	
 
-
-NOTES: 
-
-For this internship work, the DSSAT simulations may not be needed and thus should be taken out while writing the configuration file.
-If the simulation is taking too long to complete, you may try to smooth out the high resolution shapefile. This will reduce the number of edges and may speed up the simulation. 
-Remember to use new name each time the simulations are made (even if the earlier one failed/terminated). Sometimes, not changing the name may cause unexpected errors within the database.
-For this internship, we will be running the model at 5 km resolution (0.05)
-
-
- 
-Notes on DSSAT:
-DSSAT should only be run for one year (2 seasons in Kenya) at a time
-Set the simulation to end around February of the next year to ensure crops from the short rains can finish
-Have to run DSSAT with VIC, save at least net_short and net_long outputs every time
-
-
-
---------	
-
-Useful PSQL commands and example queries
+## Useful PSQL commands and example queries
 
 To enter into database type from within main RHEAS directory on terminal: 
-$./bin/psql -d rheas  
 
-Here -d is the option for database name. In this case our database is called rheas (the default name for database is the machine name, if ‘rheas’ is not provided the command will try to connect to database named ‘rheasdev’ which does not exist)
+`$./bin/psql -d rheas ` 
+
+Here -d is the option for database name. In this case our database is called rheas (the default name for database is the machine name)
 
 Common psql commands and queries
 
-\dt				:  List all tables
-\dn				:  List all schemas 
-\d tablename 		: Describe table
-\d+ tablename		: List columns of table 
-\q				: exit postgres
-\l				: list all databases
-\c dbname 			:switch between database
-
-
+    \dt			:  List all tables
+    \dn			:  List all schemas 
+    \d tablename 	: Describe table
+    \d+ tablename	: List columns of table 
+    \q			: exit postgres
+    \l			: list all databases
+    \c dbname 		:switch between database
 
 
 To start/restart postgres database
 
+`./bin/pg_ctl -D data/postgres restart`
 
-./bin/pg_ctl -D data/postgres restart
+### Inspect a single raster from within QGIS
 
-
-Inspect a single raster from within QGIS
+First connect to the database
 
 Create table newname as (select rid, rast from schema.variable where fdate=’2017-06-55’)
 
@@ -200,49 +208,46 @@ Create table cdiCheck625 as (select rid, rast from ken_25km_test.cdi where fdate
 Create table SM1Check625 as (select rid, rast from ken_25km_test.soil_moist where fdate=’2017-06-05’ and layer=’1’)
 
 
-NOTE: avoid using DROP command - may mess up with the database structure
+_NOTE: avoid using DROP command - may mess up with the database structure_
 
 To delete any entry from a table:
-DELETE FROM tablename;
+
+`DELETE FROM tablename;`
 
 To view DSSAT yields (kg/ha) for each ensemble:
-SELECT gid, ensemble, max(gwad) FROM ‘schemaname’.dssat GROUP BY ensemble, gid;
+
+`SELECT gid, ensemble, max(gwad) FROM ‘schemaname’.dssat GROUP BY ensemble, gid;`
 
 
 To view DSSAT yields for each ensemble sorted by polygon order (for multi-polygon simulations):
-SELECT gid, ensemble, max(gwad) FROM ‘schemaname’.dssat GROUP BY ensemble, gid ORDER BY gid;
+
+`SELECT gid, ensemble, max(gwad) FROM ‘schemaname’.dssat GROUP BY ensemble, gid ORDER BY gid;`
 
 To view cultivar entries:
-SELECT p1,p2,p5,g2,g3,phint from dssat.cultivars; 
 
-create table public.laiTest as (select rid, rast from lai.modis	where fdate = '2017-1-1')
+`SELECT p1,p2,p5,g2,g3,phint from dssat.cultivars; `
 
-Error running DSSAT: __init__.py is the error location line 493 expecting 6 values have 9 
-Solution: update dssat executable
 
-Useful linux commands
+### Useful linux commands
 
-ls 		list files or directories within current directory
-pwd		path to current directory
-cd		change directory
-cd ..	takes you back to previous directory
-mkdir	make new directory
-mv		move file to a new location or used to change filename
-cp        copy file(s) from one location to another
-chmod	change access mode on files 
-tail 	shows the last few lines of a file
-rm 		deletes a file
-kill		terminates a running command
-find		search the system for a filename
-grep 	search file for a text pattern
-tar		compress a file/directory (tape archive)
-vi		visual text editor
-use ‘a’ or ‘i’ to get into insert mode 
-use esc and :wq to save and exit the file
-use esc and :q! to exit the file without saving the changes
+    ls 		list files or directories within current directory
+    pwd		path to current directory
+    cd		change directory
+    cd ..	takes you back to previous directory
+    mkdir	make new directory
+    mv		move file to a new location or used to change filename
+    cp        copy file(s) from one location to another
+    chmod	change access mode on files 
+    tail 	shows the last few lines of a file
+    rm 		deletes a file
+    kill		terminates a running command
+    find		search the system for a filename
+    grep 	search file for a text pattern
+    tar		compress a file/directory (tape archive)
+
    
 All of these commands can go with multiple options, help and google will be your best friend and guide in this regard. 
 			 		
 
-If something doesn’t work be sure to check that the database is started
+_If something doesn’t work be sure to check that the database is started_
 
