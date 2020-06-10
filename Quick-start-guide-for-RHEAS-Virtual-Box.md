@@ -56,8 +56,8 @@ Running RHEAS with the help switch
     optional arguments:
   		-h 	‘help’     	show this help message and exit
   		-d 	‘db’       	name of database to connect
-  		-u   ‘update’		update database
-  		-v   ‘verbose’		increase verbosity
+  		-u      ‘update’	update database
+  		-v      ‘verbose’	increase verbosity
   		-l 	‘logfile’ 	name of log file
 
 
