@@ -5,17 +5,15 @@ This documentation is intended to be used with virtualbox image that has RHEAS m
 ### **Requirements:**
 * Virtual Box - version 5.2.28 Windows hosts if you’re on Windows (recommended)
       https://www.virtualbox.org/wiki/Download_Old_Builds_5_2
-* Ubuntu .ovr image file with pre-installed OS and required softwares
-     The VirtualBox image can be found [here](www.com)
+* Ubuntu .ovr image file with pre-installed OS and required softwares. The VirtualBox image can be found [here](www.com)
 
 ### Packages/softwares pre-installed on virtualbox
-OS: Ubuntu 16 (RHEAS has not been tested on latest versions 18 or 19)
-RHEAS (latest develop branch)
-QGIS
-Psycopg 
-Python 
+* OS: Ubuntu 16 (RHEAS has not been tested on latest versions 18 or 19)
+* RHEAS (latest develop branch)
+* QGIS
+* Psycopg 
+* Python 
 
- 
 
 ### Importing ubuntu image (.ova) file:
 1. Navigate to virtualbox > File > import Appliances
@@ -30,32 +28,34 @@ The default credentials for the machine are:
  
 ***
 
-RHEAS model Steps:
+## RHEAS model Steps:
 
 
-1)	Test model installation:
+### Test model installation:
 
-Navigate to rheas folder on terminal using    $cd RHEAS
-To open terminal enter    ctrl+alt+t
+Navigate to rheas folder on terminal using  
+`$cd RHEAS`
+To open terminal enter    
+`ctrl+alt+t`
 After navigating to RHEAS directory, type following command to see RHEAS help. In addition to seeing RHEAS options, the command will also let us know if the model is available and properly installed:
 
-./bin/rheas -h
+`./bin/rheas -h`
 
- 	Output:
-usage: rheas [-h] [-d db] [-u] [-v] [-l logfile] config
-Runs RHEAS simulation.
+> Output:
+> usage: rheas [-h] [-d db] [-u] [-v] [-l logfile] config
+> Runs RHEAS simulation.
 
-positional arguments:
-  		config         configuration file
+> positional arguments:
+>   		config         configuration file
 
-optional arguments:
-  		-h 	‘help’     	show this help message and exit
-  		-d 	‘db’       	name of database to connect
-  		-u   ‘update’		update database
-  		-v   ‘verbose’		increase verbosity
-  		-l 	‘logfile’ 	name of log file
+> optional arguments:
+>   		-h 	‘help’     	show this help message and exit
+>   		-d 	‘db’       	name of database to connect
+>   		-u   ‘update’		update database
+>   		-v   ‘verbose’		increase verbosity
+>   		-l 	‘logfile’ 	name of log file
 
-Available Resources on VM
+### Available Resources on VM
 
 Few Kenya related shapefiles are available under ~/RHEAS/data/Ken/  
 Pakistan shapefile is under (not relevant to this project) ~/RHEAS/data/PAK/
