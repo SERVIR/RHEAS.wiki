@@ -21,12 +21,11 @@ The VirtualBox image can be found [here](www.com)
 2. Select the provided .ova file path and import with default settings
 3. This process may take 10-30 min depending on system speed 
 
-_You may run into Intels VI issue, to fix this under BIOS setting VI needs to be ‘enabled’ _
+_You may run into Intels VI issue, to fix this under BIOS setting VI needs to be ‘enabled’_
 
 The default credentials for the machine are:
 
-user: rheas 
-password: pass
+**user:** rheas **password:** pass
  
 ***
 
