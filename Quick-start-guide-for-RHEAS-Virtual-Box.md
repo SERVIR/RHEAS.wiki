@@ -1,8 +1,8 @@
-Quick start guide for RHEAS
+# Quick start guide for RHEAS
 
 This documentation is intended to be used with virtualbox image that has RHEAS model and other dependencies pre-installed. More comprehensive RHEAS model documentation can be found at: https://rheas.readthedocs.io/en/latest/
 
-**Requirements:**
+**Requirements:**\n
 Virtual Box - version 5.2.28 Windows hosts if you’re on Windows (recommended)
 https://www.virtualbox.org/wiki/Download_Old_Builds_5_2
 Ubuntu .ovr image file with pre-installed OS and required softwares
