@@ -124,15 +124,15 @@ Example of data ingestion file:
     #startdate: 2010-1-1
     #enddate: 2017-12-31
 
-In this example, the model will ingest precipitation data from ‘CHIRPS’ whereas temperature and wind data is obtained from ‘NCEP’. Chirps data is downloaded for 3 years (2015-2017) while NCEP is downloaded from 2010 till the latest date available. The section belonging to soil moisture data from SMOS is commented out. The file can be saved as ‘ingest.conf’. More detail on the populating the data ingestion file can be found [here](https://rheas.readthedocs.io/en/latest/api.html#initializing-and-updating-the-database. A [comprehensive list](https://rheas.readthedocs.io/en/latest/database.html) of all the datasets, their variables, resolution etc. information is available. 
+In this example, the model will ingest precipitation data from ‘CHIRPS’ whereas temperature and wind data is obtained from ‘NCEP’. Chirps data is downloaded for 3 years (2015-2017) while NCEP is downloaded from 2010 till the latest date available. The section belonging to soil moisture data from SMOS is commented out. The file can be saved as ‘ingest.conf’. More detail on the populating the data ingestion file can be found [here](https://rheas.readthedocs.io/en/latest/api.html#initializing-and-updating-the-database). A [comprehensive list](https://rheas.readthedocs.io/en/latest/database.html) of all the datasets, their availability, resolution etc. information is available. 
 
-Once the ingestion configuration file is created, ingestion scripts can be called from the linux command line:
+Once the ingestion configuration file is created, ingestion scripts can be called from the Linux command line:
 
 Navigate to rheas (home) folder  and type:
 
 `./bin/rheas -u path/to/your/ingest/config/file ` 
  
-NOTE: Ingestion may take some time depending on the datasets resolution, connection/transfer speed etc. The best way is to let the ingestion scripts run overnight or over weekends. 
+NOTE: Ingestion may take some time depending on the datasets resolution, connection/transfer speed etc. The best way is to let the ingestion scripts run overnight or over weekends. Further, the above command will ingest input data to the default 'rheas' database. To ingest data into specific database use '-d' option. 
 
 
 ## NOWCAST Configuration and simulation
