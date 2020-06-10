@@ -17,7 +17,7 @@ This documentation is intended to be used with virtualbox image that has RHEAS m
 
 ### Importing ubuntu image (.ova) file:
 1. Navigate to virtualbox > File > import Appliances
-2. Select the provided .ova file path and import with default settings(NOTE: MAke sure to have at least 40GB of free storage for VB installation and making some runs)
+2. Select the provided .ova file path and import with default settings(NOTE: Make sure to have at least 40GB of free storage for VB installation and making some runs)
 3. This process may take 10-30 min depending on system speed 
 
 _You may run into Intels VI issue, to fix this under BIOS setting VI needs to be ‘enabled’_
