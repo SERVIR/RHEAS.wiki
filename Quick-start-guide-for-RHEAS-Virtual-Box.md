@@ -35,8 +35,10 @@ The default credentials for the machine are:
 
 Navigate to rheas folder on terminal using  
 `$cd RHEAS`
+
 To open terminal enter    
 `ctrl+alt+t`
+
 After navigating to RHEAS directory, type following command to see RHEAS help. In addition to seeing RHEAS options, the command will also let us know if the model is available and properly installed:
 
 `./bin/rheas -h`
