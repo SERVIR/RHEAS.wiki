@@ -43,19 +43,20 @@ After navigating to RHEAS directory, type following command to see RHEAS help. I
 
 `./bin/rheas -h`
 
-`Output:`
-`usage: rheas [-h] [-d db] [-u] [-v] [-l logfile] config`
-`Runs RHEAS simulation.`
+`> `Output:``
+`> `usage: rheas [-h] [-d db] [-u] [-v] [-l logfile] config``
 
-`positional arguments:`
-   		`config         configuration file`
+`> `Runs RHEAS simulation.``
 
- `optional arguments:`
-   		`-h 	‘help’     	show this help message and exit`
-   		`-d 	‘db’       	name of database to connect`
-   		`-u   ‘update’		update database`
-   		`-v   ‘verbose’		increase verbosity`
-   		`-l 	‘logfile’ 	name of log file`
+`> `positional arguments:``
+`>    		`config         configuration file``
+
+`>  `optional arguments:``
+`>    		`-h 	‘help’     	show this help message and exit``
+`>    		`-d 	‘db’       	name of database to connect``
+`>    		`-u   ‘update’		update database``
+`>    		`-v   ‘verbose’		increase verbosity``
+`>    		`-l 	‘logfile’ 	name of log file``
 
 ### Available Resources on VM
 
