@@ -43,11 +43,7 @@ After navigating to RHEAS directory, type following command to see RHEAS help. I
 
 Running RHEAS with the help switch
 
-.. highlight:: bash
-
-::
-
-./rheas -h
+`./bin/rheas -h`
 
 .. compound::
 
