@@ -49,13 +49,13 @@ After navigating to RHEAS directory, type following command to see RHEAS help. I
 > Runs RHEAS simulation.
 
 > positional arguments:
->     		config configuration file
+> config configuration file
 > optional arguments:
->     		-h      'help’          show this help message and exit
->     		-d 	 ‘db’       	name of database to connect
->     		-u   ‘update’		update database
->    		-v   ‘verbose’		increase verbosity
->     		-l   ‘logfile’ 	        name of log file
+> -h      'help’          show this help message and exit
+> -d 	 ‘db’       	name of database to connect
+> -u   ‘update’		update database
+> -v   ‘verbose’		increase verbosity
+> -l   ‘logfile’ 	        name of log file
 
 ### Available Resources on VM
 
