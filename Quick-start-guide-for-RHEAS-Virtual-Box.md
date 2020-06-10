@@ -45,8 +45,7 @@ After navigating to RHEAS directory, type following command to see RHEAS help. I
 
 > Output:
 > usage: rheas [-h] [-d db] [-u] [-v] [-l logfile] config
-
-> Runs RHEAS simulation.
+  > Runs RHEAS simulation.
 
 > positional arguments:
 > config configuration file
