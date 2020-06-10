@@ -45,9 +45,7 @@ Running RHEAS with the help switch
 
 `./bin/rheas -h`
 
-.. compound::
-
-   produces the proper usage command ::
+   produces the proper usage command :
 
     usage: rheas.py [-h] [-d DB] [-u] config
    
