@@ -47,8 +47,8 @@ Running RHEAS with the help switch
 
    produces the proper usage command :
 
-    usage: rheas.py [-h] [-d DB] [-u] config
-   
+    usage: rheas [-h] [-d db] [-u] [-v] [-l logfile] config 
+
     Runs RHEAS simulation.
 
     positional arguments:
