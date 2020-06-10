@@ -4,7 +4,7 @@ This documentation is intended to be used with virtualbox image that has RHEAS m
 
 ### **Requirements:**
 * Virtual Box - version 5.2.28 Windows hosts if you’re on Windows (recommended)
-> https://www.virtualbox.org/wiki/Download_Old_Builds_5_2
+     > https://www.virtualbox.org/wiki/Download_Old_Builds_5_2
 * Ubuntu .ovr image file with pre-installed OS and required softwares
 
 ### Packages/softwares pre-installed on virtualbox
